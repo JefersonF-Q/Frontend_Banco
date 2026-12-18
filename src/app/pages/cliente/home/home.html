@@ -1,0 +1,290 @@
+
+<div class="min-vh-100 d-flex flex-column bg-body-tertiary">
+
+  <!-- Navbar del Cliente -->
+  <nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top py-3">
+    <div class="container">
+
+      <a routerLink="#" class="logo d-inline-flex align-items-center gap-2 text-decoration-none">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2.5" style="width: 18px; height: 18px;">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <span class="fs-4 fw-bold">NovaWallet</span>
+      </a>
+
+      <div class="navbar-nav ms-auto align-items-center flex-row gap-3">
+
+        <div class="d-flex align-items-center gap-2 bg-light px-3 py-1 rounded-pill border">
+          <i class="bi bi-person-circle text-primary fs-5"></i>
+          <span class="text-secondary small">
+            Hola, <strong class="text-dark">{{ cliente?.nombres }}</strong>
+          </span>
+        </div>
+
+        <button type="button"
+          class="btn btn-outline-danger btn-sm rounded-pill px-3 fw-semibold"
+          (click)="cerrarSesion()">
+          <i class="bi bi-box-arrow-right me-1"></i>
+          Cerrar Sesión
+        </button>
+
+      </div>
+    </div>
+  </nav>
+
+  <div class="container my-5 flex-grow-1">
+
+    @if (error) {
+      <div class="alert alert-danger rounded-3">
+        {{ error }}
+      </div>
+    }
+
+    @if (cliente) {
+
+      <!-- Banner de bienvenida -->
+      <div class="card border-0 rounded-4 shadow-lg overflow-hidden mb-5 text-white position-relative"
+        style="background: linear-gradient(135deg, #0d1b3a 0%, #1e293b 100%);">
+
+        <div class="position-absolute top-0 end-0 bg-primary opacity-10 rounded-circle"
+          style="width: 300px; height: 300px; transform: translate(30%, -30%); filter: blur(50px);">
+        </div>
+
+        <div class="position-absolute bottom-0 start-0 bg-info opacity-10 rounded-circle"
+          style="width: 200px; height: 200px; transform: translate(-30%, 30%); filter: blur(40px);">
+        </div>
+
+        <div class="card-body p-4 p-md-5 position-relative" style="z-index: 2;">
+
+          <div class="row align-items-center gy-4">
+
+            <div class="col-lg-8">
+
+              <div class="d-inline-flex align-items-center gap-2 bg-white bg-opacity-10 border border-white border-opacity-10 px-3 py-1 rounded-pill mb-3">
+                <span class="spinner-grow spinner-grow-sm text-info"></span>
+                <span class="small fw-semibold text-light" style="letter-spacing: 0.5px;">
+                  Banca Digital Activa
+                </span>
+              </div>
+
+              <h1 class="fw-extrabold mb-2 display-6"
+                style="font-family: var(--font-display);">
+                Bienvenido a tu Espacio Financiero
+              </h1>
+
+              <p class="text-white-50 fs-6 mb-0" style="max-width: 580px;">
+                Gestiona tus cuentas, transfiere fondos en tiempo real y
+                administra tus beneficiarios desde un solo panel inteligente.
+              </p>
+
+            </div>
+
+            <div class="col-lg-4 text-lg-end">
+
+              <div class="bg-white bg-opacity-10 border border-white border-opacity-25 rounded-4 p-3 d-inline-block text-start shadow-sm"
+                style="min-width: 240px;">
+
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="small text-white-50 fw-semibold">
+                    Titular Verificado
+                  </span>
+                  <i class="bi bi-patch-check-fill text-info fs-5"></i>
+                </div>
+
+                <h6 class="fw-bold text-white mb-0">
+                  {{ cliente.nombres }} {{ cliente.apellidos }}
+                </h6>
+
+                <small class="text-info d-block mt-1">
+                  <i class="bi bi-shield-lock-fill me-1"></i>
+                  Estado: Cuenta Segura
+                </small>
+
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Servicios principales -->
+      <div class="d-flex align-items-center justify-content-between mb-4">
+        <div>
+          <h4 class="fw-bold mb-1 text-dark"
+            style="font-family: var(--font-display);">
+            Servicios Principales
+          </h4>
+          <p class="text-muted small mb-0">
+            Selecciona la operación financiera que deseas realizar
+          </p>
+        </div>
+      </div>
+
+      <!-- Tarjetas de servicios -->
+      <div class="row g-4">
+
+        <!-- Mis cuentas -->
+        <div class="col-md-4">
+          <div class="card bg-white border-0 shadow-sm rounded-4 h-100 position-relative overflow-hidden transition-all">
+            <div class="card-body p-4 d-flex flex-column justify-content-between">
+
+              <div>
+                <div class="d-flex align-items-center justify-content-between mb-4">
+                  <div class="bg-primary bg-opacity-10 text-primary rounded-3 p-3 d-inline-flex align-items-center justify-content-center">
+                    <i class="bi bi-credit-card-2-front-fill fs-3"></i>
+                  </div>
+                  <span class="badge bg-light text-primary border rounded-pill px-3 py-1">
+                    Consultas
+                  </span>
+                </div>
+
+                <h5 class="fw-bold mb-2 text-dark"
+                  style="font-family: var(--font-display);">
+                  Mis Cuentas
+                </h5>
+
+                <p class="text-muted small mb-4">
+                  Revisa saldos disponibles, movimientos recientes y apertura
+                  nuevas cuentas digitales al instante.
+                </p>
+              </div>
+
+              <a [routerLink]="['/cliente/cuentas', cliente.idcliente]"
+                class="btn btn-dark w-100 py-2 fw-semibold rounded-3 shadow-sm d-flex align-items-center justify-content-center gap-2">
+                <span>Ver Cuentas</span>
+                <i class="bi bi-arrow-right"></i>
+              </a>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- Transferencias -->
+        <div class="col-md-4">
+          <div class="card bg-white border-0 shadow-sm rounded-4 h-100 position-relative overflow-hidden transition-all">
+            <div class="card-body p-4 d-flex flex-column justify-content-between">
+
+              <div>
+                <div class="d-flex align-items-center justify-content-between mb-4">
+                  <div class="bg-success bg-opacity-10 text-success rounded-3 p-3 d-inline-flex align-items-center justify-content-center">
+                    <i class="bi bi-send-fill fs-3"></i>
+                  </div>
+                  <span class="badge bg-light text-success border rounded-pill px-3 py-1">
+                    Inmediato
+                  </span>
+                </div>
+
+                <h5 class="fw-bold mb-2 text-dark"
+                  style="font-family: var(--font-display);">
+                  Transferencias
+                </h5>
+
+                <p class="text-muted small mb-4">
+                  Envía dinero a cuentas propias o de terceros de manera rápida,
+                  transparente y sin comisiones ocultas.
+                </p>
+              </div>
+
+              <a [routerLink]="['/cliente/transferencias', cliente.idcliente]"
+                class="btn btn-success w-100 py-2 fw-semibold rounded-3 shadow-sm d-flex align-items-center justify-content-center gap-2">
+                <span>Ir a Transferencias</span>
+                <i class="bi bi-arrow-right"></i>
+              </a>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- Beneficiarios -->
+        <div class="col-md-4">
+          <div class="card bg-white border-0 shadow-sm rounded-4 h-100 position-relative overflow-hidden transition-all">
+            <div class="card-body p-4 d-flex flex-column justify-content-between">
+
+              <div>
+                <div class="d-flex align-items-center justify-content-between mb-4">
+                  <div class="bg-info bg-opacity-10 text-info rounded-3 p-3 d-inline-flex align-items-center justify-content-center">
+                    <i class="bi bi-people-fill fs-3"></i>
+                  </div>
+                  <span class="badge bg-light text-info border rounded-pill px-3 py-1">
+                    Contactos
+                  </span>
+                </div>
+
+                <h5 class="fw-bold mb-2 text-dark"
+                  style="font-family: var(--font-display);">
+                  Beneficiarios
+                </h5>
+
+                <p class="text-muted small mb-4">
+                  Organiza tu lista de contactos y cuentas frecuentes para
+                  realizar transferencias con un solo clic.
+                </p>
+              </div>
+
+              <a [routerLink]="['/cliente/beneficiarios', cliente.idcliente]"
+                class="btn btn-info text-white w-100 py-2 fw-semibold rounded-3 shadow-sm d-flex align-items-center justify-content-center gap-2">
+                <span>Ver Beneficiarios</span>
+                <i class="bi bi-arrow-right"></i>
+              </a>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- Movimientos -->
+        <div class="col-md-4">
+          <div class="card bg-white border-0 shadow-sm rounded-4 h-100 position-relative overflow-hidden transition-all">
+            <div class="card-body p-4 d-flex flex-column justify-content-between">
+
+              <div>
+                <div class="d-flex align-items-center justify-content-between mb-4">
+                  <div class="bg-warning bg-opacity-10 text-warning rounded-3 p-3 d-inline-flex align-items-center justify-content-center">
+                    <i class="bi bi-clock-history fs-3"></i>
+                  </div>
+                  <span class="badge bg-light text-warning border rounded-pill px-3 py-1">
+                    Historial
+                  </span>
+                </div>
+
+                <h5 class="fw-bold mb-2 text-dark"
+                  style="font-family: var(--font-display);">
+                  Movimientos
+                </h5>
+
+                <p class="text-muted small mb-4">
+                  Consulta el historial detallado de tus transacciones,
+                  ingresos y retiros de forma clara y segura.
+                </p>
+              </div>
+
+              <a [routerLink]="['/cliente/movimientos', cliente.idcliente]"
+                class="btn btn-warning text-dark w-100 py-2 fw-semibold rounded-3 shadow-sm d-flex align-items-center justify-content-center gap-2">
+                <span>Ver Movimientos</span>
+                <i class="bi bi-arrow-right"></i>
+              </a>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+    }
+  </div>
+
+  <!-- Pie de página -->
+  <footer class="py-4 bg-white border-top mt-auto text-center text-muted small">
+    <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
+      <span>
+        &copy; 2026 NovaWallet Financial Technologies. Todos los derechos reservados.
+      </span>
+      <span class="text-primary fw-semibold">
+        <i class="bi bi-shield-check me-1"></i>
+        Banca Protegida
+      </span>
+    </div>
+  </footer>
+
+</div>

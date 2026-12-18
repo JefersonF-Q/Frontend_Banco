@@ -1,0 +1,128 @@
+
+<body class="bg-body-tertiary min-vh-100 d-flex flex-column">
+
+  <!-- NAVBAR -->
+  <nav class="navbar bg-dark py-3">
+    <div class="container">
+      <a routerLink="#" class="text-white text-decoration-none fw-bold fs-4">
+        <i class="bi bi-wallet2 me-2"></i>NovaWallet
+      </a>
+
+      <a [routerLink]="['/cliente/beneficiarios', idCliente]"
+         class="btn btn-outline-light btn-sm rounded-pill px-3">
+        <i class="bi bi-arrow-left me-1"></i> Volver
+      </a>
+    </div>
+  </nav>
+
+  <!-- CONTENIDO -->
+  <main class="container py-5 flex-grow-1">
+
+    <div class="row justify-content-center">
+      <div class="col-lg-6 col-md-8">
+
+        <div class="card border-0 shadow-sm rounded-4">
+
+          <div class="card-header bg-white border-0 text-center pt-4">
+            <div class="text-primary mb-2">
+              <i class="bi bi-pencil-square fs-1"></i>
+            </div>
+
+            <h3 class="fw-bold mb-1">Actualizar Alias del Beneficiario</h3>
+
+            <p class="text-secondary small">
+              Modifica el nombre con el que identificas este contacto.
+            </p>
+          </div>
+
+          <div class="card-body p-4">
+
+            <!-- CARGANDO -->
+            <div *ngIf="cargando" class="text-center py-4">
+              <div class="spinner-border text-primary"></div>
+              <p class="text-secondary mt-2">Cargando beneficiario...</p>
+            </div>
+
+            <div *ngIf="!cargando">
+
+              <!-- ERROR -->
+              <div *ngIf="error" class="alert alert-danger">
+                <i class="bi bi-exclamation-circle me-2"></i>
+                {{ error }}
+              </div>
+
+              <form (ngSubmit)="actualizar()">
+
+                <!-- CUENTA DESTINO -->
+                <div class="mb-4">
+                  <label class="form-label fw-semibold">
+                    Número de cuenta destino
+                  </label>
+
+                  <input
+                    type="text"
+                    class="form-control bg-light"
+                    [value]="numeroCuenta"
+                    readonly>
+                </div>
+
+                <!-- ALIAS -->
+                <div class="mb-4">
+                  <label for="alias" class="form-label fw-semibold">
+                    Alias del beneficiario
+                  </label>
+
+                  <input
+                    type="text"
+                    id="alias"
+                    name="alias"
+                    class="form-control"
+                    placeholder="Ingrese el nuevo alias"
+                    maxlength="50"
+                    [(ngModel)]="alias"
+                    required>
+                </div>
+
+                <!-- BOTONES -->
+                <div class="d-flex gap-2">
+                  <a [routerLink]="['/cliente/beneficiarios', idCliente]"
+                     class="btn btn-outline-secondary rounded-pill flex-fill">
+                    Cancelar
+                  </a>
+
+                  <button
+                    type="submit"
+                    class="btn btn-primary rounded-pill flex-fill"
+                    [disabled]="guardando">
+
+                    <span *ngIf="!guardando">
+                      <i class="bi bi-check-circle me-1"></i>
+                      Actualizar
+                    </span>
+
+                    <span *ngIf="guardando">
+                      <span class="spinner-border spinner-border-sm me-1"></span>
+                      Guardando...
+                    </span>
+                  </button>
+                </div>
+
+              </form>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-top py-3 mt-auto">
+    <div class="container text-center text-secondary small">
+      © 2026 NovaWallet. Todos los derechos reservados.
+    </div>
+  </footer>
+
+</body>

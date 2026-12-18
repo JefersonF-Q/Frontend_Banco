@@ -1,0 +1,11 @@
+.card {
+  border-radius: 14px;
+}
+
+.table th {
+  white-space: nowrap;
+}
+
+.table td {
+  padding: 15px;
+}

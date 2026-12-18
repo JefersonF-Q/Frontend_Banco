@@ -1,0 +1,178 @@
+
+<body class="bg-body-tertiary min-vh-100 d-flex flex-column">
+
+  <!-- NAVBAR -->
+  <nav class="navbar bg-white border-bottom sticky-top py-3">
+    <div class="container">
+      <a routerLink="#" class="logo d-inline-flex align-items-center gap-2 text-decoration-none">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2.5" style="width: 18px; height: 18px;">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <span class="fs-4 fw-bold">NovaWallet</span>
+      </a>
+
+      <div class="d-flex align-items-center gap-3">
+        <span class="badge bg-light text-dark border p-2">
+          ID Cliente: {{ idCliente }}
+        </span>
+
+        <a [routerLink]="['/cliente/home', idCliente]"
+           class="btn btn-outline-primary btn-sm rounded-pill px-3">
+          <i class="bi bi-arrow-left me-1"></i> Volver
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- CONTENIDO -->
+  <main class="container py-5 flex-grow-1">
+
+    <!-- MENSAJES -->
+    <div *ngIf="mensaje" class="alert alert-success alert-dismissible fade show">
+      {{ mensaje }}
+      <button type="button" class="btn-close" (click)="mensaje = ''"></button>
+    </div>
+
+    <div *ngIf="error" class="alert alert-danger alert-dismissible fade show">
+      {{ error }}
+      <button type="button" class="btn-close" (click)="error = ''"></button>
+    </div>
+
+    <!-- ENCABEZADO -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+      <div>
+        <div class="text-primary fw-semibold small mb-2">
+          <i class="bi bi-person-lines-fill me-1"></i> AGENDA DE CONTACTOS
+        </div>
+        <h2 class="fw-bold mb-1">Mis Beneficiarios Frecuentes</h2>
+        <p class="text-secondary mb-0">
+          Administra tus contactos para realizar transferencias fácilmente.
+        </p>
+      </div>
+
+      <a [routerLink]="['/cliente/beneficiarios/nuevo', idCliente]"
+         class="btn btn-primary rounded-pill px-4">
+        <i class="bi bi-plus-lg me-2"></i> Nuevo Beneficiario
+      </a>
+    </div>
+
+    <!-- CARGANDO -->
+    <div *ngIf="cargando" class="text-center py-5">
+      <div class="spinner-border text-primary"></div>
+      <p class="text-secondary mt-3">Cargando beneficiarios...</p>
+    </div>
+
+    <!-- LISTA VACÍA -->
+    <div *ngIf="!cargando && beneficiarios.length === 0"
+         class="card border-0 shadow-sm text-center py-5">
+      <div class="card-body">
+        <i class="bi bi-person-plus display-3 text-secondary"></i>
+        <h5 class="fw-bold mt-3">Aún no tienes beneficiarios</h5>
+        <p class="text-secondary">
+          Agrega un contacto para realizar tus transferencias más rápido.
+        </p>
+        <a [routerLink]="['/cliente/beneficiarios/nuevo', idCliente]"
+           class="btn btn-primary rounded-pill px-4">
+          Registrar beneficiario
+        </a>
+      </div>
+    </div>
+
+    <!-- TABLA -->
+    <div *ngIf="!cargando && beneficiarios.length > 0"
+         class="card border-0 shadow-sm">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+              <tr>
+                <th class="ps-4">ID</th>
+                <th>Alias</th>
+                <th>N.º Cuenta Destino</th>
+                <th>Fecha Registro</th>
+                <th class="text-center">Acciones</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr *ngFor="let b of beneficiarios">
+                <td class="ps-4">{{ b.idbeneficiario }}</td>
+                <td class="fw-semibold">{{ b.alias }}</td>
+                <td>{{ b.cuenta?.numero_cuenta || 'N/A' }}</td>
+                <td>{{ b.fecha | date:'dd/MM/yyyy HH:mm' }}</td>
+                <td>
+                  <div class="d-flex justify-content-center gap-2">
+                    <a [routerLink]="['/cliente/beneficiarios/editar', b.idbeneficiario]"
+                       class="btn btn-sm btn-outline-primary rounded-pill">
+                      <i class="bi bi-pencil-square"></i> Editar
+                    </a>
+
+                    <button type="button"
+                            class="btn btn-sm btn-outline-danger rounded-pill"
+                            (click)="eliminar(b.idbeneficiario)">
+                      <i class="bi bi-trash"></i> Eliminar
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-top py-3 mt-auto">
+    <div class="container text-center text-secondary small">
+      © 2026 NovaWallet. Todos los derechos reservados.
+    </div>
+  </footer>
+
+<!-- MODAL CONFIRMAR ELIMINACIÓN -->
+<div *ngIf="mostrarConfirmacion"
+     class="modal d-block"
+     tabindex="-1"
+     style="background: rgba(0,0,0,0.45);">
+
+  <div class="modal-dialog modal-dialog-centered modal-sm">
+    <div class="modal-content border-0 rounded-4 shadow">
+
+      <div class="modal-body text-center p-4">
+
+        <div class="mb-3">
+          <i class="bi bi-exclamation-circle text-danger"
+             style="font-size: 3rem;"></i>
+        </div>
+
+        <h5 class="fw-bold mb-2">¿Eliminar beneficiario?</h5>
+
+        <p class="text-secondary small mb-4">
+          ¿Estás seguro de que deseas eliminar este beneficiario?
+          Esta acción no se puede deshacer.
+        </p>
+
+        <div class="d-flex gap-2">
+          <button type="button"
+                  class="btn btn-light border rounded-pill flex-fill"
+                  (click)="cancelarEliminacion()">
+            Cancelar
+          </button>
+
+          <button type="button"
+                  class="btn btn-danger rounded-pill flex-fill"
+                  (click)="confirmarEliminacion()">
+            Eliminar
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+

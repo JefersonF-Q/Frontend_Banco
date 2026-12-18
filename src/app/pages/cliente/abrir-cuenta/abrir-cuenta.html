@@ -1,0 +1,212 @@
+
+<nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top py-3">
+  <div class="container" style="max-width: 780px;">
+
+    <a [routerLink]="['/cliente/cuentas', idCliente]"
+       class="logo d-inline-flex align-items-center gap-2 text-decoration-none">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2.5" style="width: 18px; height: 18px;">
+          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+        </svg>
+      </div>
+      <span class="fs-4 fw-bold">NovaWallet</span>
+    </a>
+
+    <div class="navbar-nav ms-auto align-items-center">
+      <a [routerLink]="['/cliente/cuentas', idCliente]"
+         class="btn btn-outline-dark btn-sm rounded-pill px-3 fw-semibold">
+        <i class="bi bi-arrow-left me-1"></i> Volver a Cuentas
+      </a>
+    </div>
+
+  </div>
+</nav>
+
+<main class="container py-4 py-md-5 flex-grow-1" style="max-width: 720px;">
+
+  <div class="mb-4">
+    <div class="d-inline-flex align-items-center gap-2 text-primary fw-semibold small mb-1">
+      <i class="bi bi-shield-lock-fill"></i>
+      <span>APERTURA SEGURA</span>
+    </div>
+
+    <h1 class="fw-extrabold text-dark h3 mb-1"
+        style="font-family: var(--font-display);">
+      Abrir cuenta digital
+    </h1>
+
+    <p class="text-muted mb-0">
+      Revisa la información y confirma para abrir tu nueva cuenta.
+    </p>
+  </div>
+
+  @if (error) {
+    <div class="alert alert-danger border-0 shadow-sm rounded-4 mb-4">
+      <i class="bi bi-exclamation-triangle-fill fs-5 me-2 text-danger"></i>
+      {{ error }}
+    </div>
+  }
+
+  @if (titular) {
+
+    <section class="card border-0 shadow-sm rounded-4 mb-4 bg-white">
+      <div class="card-body p-4">
+
+        <div class="d-flex align-items-center gap-2 mb-3">
+          <div class="bg-primary bg-opacity-10 text-primary p-2 rounded-3">
+            <i class="bi bi-person-badge fs-5"></i>
+          </div>
+
+          <h2 class="h6 text-uppercase text-secondary fw-bold mb-0"
+              style="letter-spacing: 0.5px;">
+            Titular de la cuenta
+          </h2>
+        </div>
+
+        <dl class="row mb-0 g-2">
+
+          <dt class="col-sm-4 text-muted small fw-semibold">
+            Nombre Completo
+          </dt>
+
+          <dd class="col-sm-8 fw-bold text-dark mb-2 mb-sm-0">
+            {{ titular.nombres }} {{ titular.apellidos }}
+          </dd>
+
+          <dt class="col-sm-4 text-muted small fw-semibold">
+            Documento de Identidad (DNI)
+          </dt>
+
+          <dd class="col-sm-8 mb-0 font-monospace text-dark fw-semibold">
+            {{ titular.dni }}
+          </dd>
+
+        </dl>
+      </div>
+    </section>
+
+    <section class="card border-0 shadow-sm rounded-4 mb-4 bg-white">
+      <div class="card-body p-4">
+
+        <div class="d-flex align-items-center gap-2 mb-3">
+          <div class="bg-success bg-opacity-10 text-success p-2 rounded-3">
+            <i class="bi bi-bank fs-5"></i>
+          </div>
+
+          <h2 class="h6 text-uppercase text-secondary fw-bold mb-0"
+              style="letter-spacing: 0.5px;">
+            Tu nueva cuenta digital
+          </h2>
+        </div>
+
+        <dl class="row mb-0 g-2">
+
+          <dt class="col-sm-4 text-muted small fw-semibold">
+            Tipo de Producto
+          </dt>
+          <dd class="col-sm-8 fw-semibold text-dark mb-2 mb-sm-0">
+            Cuenta Digital Nova
+          </dd>
+
+          <dt class="col-sm-4 text-muted small fw-semibold">
+            Moneda Oficial
+          </dt>
+          <dd class="col-sm-8 fw-semibold text-dark mb-2 mb-sm-0">
+            Soles (S/)
+          </dd>
+
+          <dt class="col-sm-4 text-muted small fw-semibold">
+            Saldo Inicial
+          </dt>
+          <dd class="col-sm-8 fw-bold text-success mb-2 mb-sm-0">
+            S/ 0.00
+          </dd>
+
+          <dt class="col-sm-4 text-muted small fw-semibold">
+            Resumen de Cuentas
+          </dt>
+          <dd class="col-sm-8 mb-0 text-dark fw-medium">
+            {{ totalCuentas }} de {{ maxCuentas }}
+            (con esta serían {{ totalCuentas + 1 }})
+          </dd>
+
+        </dl>
+      </div>
+    </section>
+
+    <form class="formCrear card border-0 shadow-sm rounded-4 bg-white"
+          (submit)="$event.preventDefault(); confirmar()">
+
+      <div class="card-body p-4">
+
+        <details class="mb-4 bg-light p-3 rounded-3 border">
+
+          <summary class="fw-bold text-dark" style="cursor: pointer;">
+            <i class="bi bi-file-text me-1 text-primary"></i>
+            Ver términos y condiciones de contratación
+          </summary>
+
+          <ul class="mt-2 mb-0 text-muted small ps-3">
+            <li class="mb-1">
+              La cuenta se abre en soles y con saldo inicial de S/ 0.00.
+            </li>
+            <li class="mb-1">
+              Puedes tener hasta {{ maxCuentas }} cuentas digitales.
+            </li>
+            <li class="mb-1">
+              NovaWallet puede bloquear una cuenta ante operaciones sospechosas por seguridad.
+            </li>
+            <li>
+              Eres responsable de la información registrada y del uso exclusivo de tu cuenta.
+            </li>
+          </ul>
+
+        </details>
+
+        <div class="form-check mb-4 bg-white p-3 rounded-3 border">
+
+          <input class="form-check-input mt-1"
+                 type="checkbox"
+                 id="aceptaTerminos"
+                 [checked]="aceptaTerminos"
+                 (change)="aceptaTerminos = $any($event.target).checked"
+                 style="cursor: pointer;">
+
+          <label class="form-check-label small fw-medium text-dark"
+                 for="aceptaTerminos"
+                 style="cursor: pointer;">
+            Declaro que mis datos son correctos y acepto de manera libre los términos y condiciones del servicio.
+          </label>
+
+        </div>
+
+        <div class="d-flex flex-wrap gap-2 pt-2">
+
+          <button type="submit"
+                  class="btn btn-dark px-4 py-2 rounded-3 fw-bold shadow-sm"
+                  [disabled]="!aceptaTerminos || cargando">
+
+            <i class="bi bi-check-circle-fill me-1 text-info"></i>
+            {{ cargando ? 'Procesando...' : 'Confirmar apertura' }}
+
+          </button>
+
+          <a [routerLink]="['/cliente/cuentas', idCliente]"
+             class="btn btn-outline-secondary px-4 py-2 rounded-3 fw-semibold">
+            Cancelar
+          </a>
+
+        </div>
+
+      </div>
+    </form>
+  }
+
+</main>
+
+<footer class="py-4 bg-white border-top mt-auto text-center text-muted small">
+  <div class="container" style="max-width: 780px;">
+    <span>© 2026 NovaWallet Financial Technologies. Todos los derechos reservados.</span>
+  </div>
+</footer>

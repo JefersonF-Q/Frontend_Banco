@@ -1,0 +1,88 @@
+<nav class="navbar navbar-dark bg-dark px-4">
+  <div class="container-fluid px-0 d-flex align-items-center justify-content-between">
+
+    <div class="d-flex align-items-center gap-2">
+      <div class="logo-icon text-white d-inline-flex align-items-center justify-content-center" style="width: 24px; height: 24px;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+        </svg>
+      </div>
+      <a class="navbar-brand fw-bold mb-0" routerLink="/admin/home">NovaWallet</a>
+      <span class="badge bg-danger">ADMINISTRADOR</span>
+    </div>
+
+    <button type="button"
+      class="btn btn-outline-danger btn-sm rounded-pill px-3 fw-semibold"
+      (click)="cerrarSesion()">
+      <i class="bi bi-box-arrow-right me-1"></i>
+      Cerrar sesión
+    </button>
+
+  </div>
+</nav>
+
+<main class="container py-5">
+
+  <div class="mb-5">
+    <span class="text-danger fw-bold small">PANEL DE CONTROL</span>
+
+    <h1 class="fw-bold mt-2">Panel de Administración</h1>
+
+    <p class="text-secondary">
+      Control, auditoría y supervisión general de operaciones en la plataforma.
+    </p>
+  </div>
+
+  <div class="row g-4">
+
+    <div class="col-md-4">
+      <div class="card admin-card h-100 border-0 shadow-sm p-4">
+        <i class="bi bi-wallet2 fs-1 text-danger"></i>
+
+        <h4 class="fw-bold mt-3">Gestión de Cuentas</h4>
+
+        <p class="text-secondary">
+          Consulta y supervisa las cuentas de los clientes.
+        </p>
+
+        <a routerLink="/admin/cuentas" class="btn btn-dark mt-auto">
+          Administrar cuentas
+        </a>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card admin-card h-100 border-0 shadow-sm p-4">
+        <i class="bi bi-arrow-left-right fs-1 text-danger"></i>
+
+        <h4 class="fw-bold mt-3">Gestión de Transferencias</h4>
+
+        <p class="text-secondary">
+          Consulta las operaciones realizadas en la plataforma.
+        </p>
+
+        <a routerLink="/admin/transferencias" class="btn btn-dark mt-auto">
+          Administrar transferencias
+        </a>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card admin-card h-100 border-0 shadow-sm p-4">
+        <i class="bi bi-people fs-1 text-danger"></i>
+
+        <h4 class="fw-bold mt-3">Gestión de Clientes</h4>
+
+        <p class="text-secondary">
+          Consulta los clientes registrados en NovaWallet.
+        </p>
+
+        <a routerLink="/admin/clientes" class="btn btn-dark mt-auto">
+          Consultar clientes
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+</main>

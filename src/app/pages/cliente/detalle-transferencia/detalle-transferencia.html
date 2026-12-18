@@ -1,0 +1,146 @@
+<body>
+
+    <nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top py-3">
+    <div class="container">
+
+        <a routerLink="#" class="logo d-inline-flex align-items-center gap-2 text-decoration-none">
+            <div class="logo-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2.5" style="width: 18px; height: 18px;">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                </svg>
+            </div>
+            <span class="fs-4 fw-bold">NovaWallet</span>
+        </a>
+
+        <div class="navbar-nav ms-auto">
+            <a [routerLink]="['/cliente/transferencias', idCliente]"
+               class="btn btn-outline-primary btn-sm rounded-pill px-3 fw-semibold">
+                <i class="bi bi-arrow-left me-1"></i>
+                Volver
+            </a>
+        </div>
+
+    </div>
+</nav>
+
+    <div class="container py-5">
+
+        <div class="row justify-content-center">
+            <div class="col-lg-7">
+
+                <div *ngIf="cargando" class="text-center py-5">
+                    <div class="spinner-border text-primary"></div>
+                    <p class="mt-3">Cargando comprobante...</p>
+                </div>
+
+                <div *ngIf="error" class="alert alert-danger">
+                    {{ error }}
+                </div>
+
+                <div *ngIf="transferencia && !cargando"
+                     class="card border-0 shadow-sm">
+
+                    <div class="card-body p-4">
+
+                        <div class="text-center mb-4">
+
+                            <div class="mb-3">
+                                <i *ngIf="esExitosa()"
+                                   class="bi bi-check-circle-fill text-success"
+                                   style="font-size: 4rem;"></i>
+
+                                <i *ngIf="!esExitosa()"
+                                   class="bi bi-x-circle-fill text-danger"
+                                   style="font-size: 4rem;"></i>
+                            </div>
+
+                            <h3 class="fw-bold">Comprobante de Transferencia</h3>
+
+                            <span *ngIf="esExitosa()"
+                                  class="badge bg-success">
+                                {{ transferencia.estado }}
+                            </span>
+
+                            <span *ngIf="!esExitosa()"
+                                  class="badge bg-danger">
+                                {{ transferencia.estado }}
+                            </span>
+
+                        </div>
+
+                        <hr>
+
+                        <div class="text-center mb-4">
+                            <p class="text-muted mb-1">Monto transferido</p>
+
+                            <h2 class="fw-bold text-primary">
+                                S/ {{ transferencia.monto | number:'1.2-2' }}
+                            </h2>
+                        </div>
+
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between py-2">
+                                <span class="text-muted">N.º de operación</span>
+                                <strong>#{{ transferencia.idtransferencia }}</strong>
+                            </div>
+
+                            <hr>
+
+                            <div class="d-flex justify-content-between py-2">
+                                <span class="text-muted">Fecha</span>
+                                <strong>
+                                    {{ transferencia.fecha | date:'dd/MM/yyyy HH:mm' }}
+                                </strong>
+                            </div>
+
+                            <hr>
+
+                            <div class="d-flex justify-content-between py-2">
+                                <span class="text-muted">Cuenta de origen</span>
+                                <strong>
+                                    {{ transferencia.cuentaOrigen?.numero_cuenta || 'N/A' }}
+                                </strong>
+                            </div>
+
+                            <hr>
+
+                            <div class="d-flex justify-content-between py-2">
+                                <span class="text-muted">Cuenta de destino</span>
+                                <strong>
+                                    {{ transferencia.cuentaDestino?.numero_cuenta || 'N/A' }}
+                                </strong>
+                            </div>
+                        </div>
+
+                        <hr>
+
+                        <div class="d-grid gap-2 mt-4">
+
+                            <a [href]="obtenerUrlPDF()"
+                                target="_blank"
+                                class="btn btn-primary">
+                                    <i class="bi bi-file-earmark-pdf me-2"></i>
+                                    Descargar comprobante PDF
+                                </a>
+
+                            <a [routerLink]="['/cliente/transferencias', idCliente]"
+                               class="btn btn-outline-secondary">
+                                Volver a mis transferencias
+                            </a>
+
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <footer class="text-center py-3 text-muted">
+        <small>© 2026 NovaWallet. Todos los derechos reservados.</small>
+    </footer>
+
+</body>

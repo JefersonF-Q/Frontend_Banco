@@ -1,0 +1,176 @@
+<nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top py-3">
+  <div class="container">
+
+    <a class="logo d-inline-flex align-items-center gap-2 text-decoration-none">
+      <div class="logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2.5" style="width: 18px; height: 18px;">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+      <span class="fs-4 fw-bold">NovaWallet</span>
+    </a>
+
+    <div class="navbar-nav ms-auto align-items-center flex-row gap-3">
+      <div class="d-none d-sm-inline-flex align-items-center gap-2 bg-light px-3 py-2 rounded-pill border small">
+        <i class="bi bi-shield-check text-success"></i>
+        <span class="text-secondary">Panel de Movimientos</span>
+      </div>
+
+      <button class="btn btn-outline-dark btn-sm rounded-pill px-3 fw-semibold"
+              (click)="volver()">
+        <i class="bi bi-arrow-left me-1"></i> Volver
+      </button>
+    </div>
+
+  </div>
+</nav>
+
+<main class="container my-4 my-md-5 flex-grow-1">
+
+  <div class="row align-items-center mb-4 gy-3">
+    <div class="col-md-8">
+
+      <div class="d-inline-flex align-items-center gap-2 text-primary fw-semibold small mb-1">
+        <i class="bi bi-clock-history"></i>
+        <span>OPERACIONES BANCARIAS</span>
+      </div>
+
+      <h1 class="fw-bold text-dark display-6 mb-1">
+        Historial de Operaciones
+      </h1>
+
+      <p class="text-muted mb-0">
+        Consulta detallada de los movimientos, ingresos y salidas de dinero.
+      </p>
+
+    </div>
+  </div>
+
+  <!-- Cargando -->
+  <div *ngIf="cargando" class="text-center py-5">
+    <div class="spinner-border text-primary mb-3"></div>
+    <p class="text-muted">Cargando movimientos...</p>
+  </div>
+
+  <!-- Error -->
+  <div *ngIf="!cargando && error"
+       class="card border-0 shadow-sm rounded-4 my-4">
+    <div class="card-body text-center py-5">
+      <i class="bi bi-exclamation-circle fs-1 text-danger"></i>
+      <h5 class="fw-bold mt-3">No se pudieron cargar los movimientos</h5>
+      <p class="text-muted">Verifica tu conexión e inténtalo nuevamente.</p>
+
+      <button class="btn btn-primary rounded-3" (click)="listarMovimientos()">
+        <i class="bi bi-arrow-clockwise me-1"></i> Reintentar
+      </button>
+    </div>
+  </div>
+
+  <!-- Sin movimientos -->
+  <div *ngIf="!cargando && !error && movimientos.length === 0"
+       class="card border-0 shadow-sm rounded-4 bg-white my-4">
+    <div class="card-body text-center py-5 px-4">
+      <div class="bg-warning bg-opacity-10 d-inline-flex p-4 rounded-circle mb-3 text-warning">
+        <i class="bi bi-exclamation-circle fs-1"></i>
+      </div>
+
+      <h4 class="fw-bold text-dark mb-1">
+        No se encontraron movimientos registrados
+      </h4>
+
+      <p class="text-muted mb-0">
+        Aún no hay transacciones asociadas a esta consulta.
+      </p>
+    </div>
+  </div>
+
+  <!-- Tabla -->
+  <div *ngIf="!cargando && !error && movimientos.length > 0"
+       class="card border-0 shadow-sm rounded-4 overflow-hidden bg-white">
+
+    <div class="card-header bg-white border-bottom py-3 px-4 d-flex align-items-center justify-content-between">
+
+      <h5 class="fw-bold text-dark mb-0 fs-6">
+        <i class="bi bi-list-stars me-2 text-primary"></i>
+        Listado de Transacciones
+      </h5>
+
+      <span class="badge bg-light text-secondary border rounded-pill px-3 py-2">
+        Total: {{ movimientos.length }} registros
+      </span>
+
+    </div>
+
+    <div class="card-body p-0">
+      <div class="table-responsive">
+
+        <table class="table table-hover align-middle mb-0">
+
+          <thead class="bg-light text-uppercase text-secondary"
+                 style="font-size: 0.75rem; letter-spacing: 0.8px;">
+            <tr>
+              <th class="py-3 px-4">ID Mov.</th>
+              <th class="py-3 px-4">Tipo de Movimiento</th>
+              <th class="py-3 px-4 text-end">Monto</th>
+              <th class="py-3 px-4">Saldo Anterior</th>
+              <th class="py-3 px-4">Saldo Posterior</th>
+              <th class="py-3 px-4">Fecha y Hora</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let m of movimientos">
+
+              <td class="py-3 px-4 fw-bold text-muted">
+                {{ m.idmovimiento }}
+              </td>
+
+              <td class="py-3 px-4">
+                <span class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25 px-3 py-2 rounded-pill">
+                  {{ m.tipoMovimiento }}
+                </span>
+              </td>
+
+              <td class="py-3 px-4 text-end fw-bold text-dark">
+                S/ {{ m.monto | number:'1.2-2' }}
+              </td>
+
+              <td class="py-3 px-4 text-muted font-monospace">
+                S/ {{ m.saldoAnterior | number:'1.2-2' }}
+              </td>
+
+              <td class="py-3 px-4 text-success fw-bold font-monospace">
+                S/ {{ m.saldoPosterior | number:'1.2-2' }}
+              </td>
+
+              <td class="py-3 px-4 text-secondary small">
+                {{ (m.fecha || m.transferencia?.fecha) ? (m.fecha || m.transferencia?.fecha | date:'dd/MM/yyyy HH:mm:ss') : '—' }}
+              </td>
+
+            </tr>
+          </tbody>
+
+        </table>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-4">
+    <button class="btn btn-light border px-4 py-2 rounded-3 fw-semibold text-secondary shadow-sm"
+            (click)="volver()">
+      <i class="bi bi-arrow-left me-1"></i> Volver atrás
+    </button>
+  </div>
+
+</main>
+
+<footer class="py-4 bg-white border-top mt-auto text-center text-muted small">
+  <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
+    <span>© 2026 NovaWallet Financial Technologies. Todos los derechos reservados.</span>
+    <span class="text-primary fw-semibold">
+      <i class="bi bi-shield-check me-1"></i> Banca Protegida
+    </span>
+  </div>
+</footer>

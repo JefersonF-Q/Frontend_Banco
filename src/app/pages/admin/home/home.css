@@ -1,0 +1,8 @@
+.admin-card {
+  border-radius: 16px;
+  transition: transform 0.2s ease;
+}
+
+.admin-card:hover {
+  transform: translateY(-4px);
+}
